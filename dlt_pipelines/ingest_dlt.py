@@ -72,13 +72,12 @@ def run_pipeline(source_name: str, resources: list[str] | None = None):
     
     source_config = SOURCES[source_name]
     
-    # Compute paths relative to project root
-    root_dir = os.path.dirname(os.path.dirname(__file__))
-    data_dir = os.path.join(root_dir, "data")
-    db_path = os.path.join(data_dir, "data.duckdb")
-    
-    # Ensure data directory exists
-    os.makedirs(data_dir, exist_ok=True)
+    db_path = os.environ.get("POLI_DB_PATH")
+    if not db_path:
+        raise RuntimeError("POLI_DB_PATH is required")
+    db_path = os.path.abspath(db_path)
+    if not os.path.isdir(os.path.dirname(db_path)):
+        raise RuntimeError(f"POLI_DB_PATH parent directory missing: {os.path.dirname(db_path)}")
     
     # Set DuckDB database path via environment variable before creating pipeline
     os.environ['DESTINATION__DUCKDB__CREDENTIALS__DATABASE'] = db_path

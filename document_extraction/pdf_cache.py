@@ -10,11 +10,12 @@ from pathlib import Path
 
 from document_extraction import config
 
-CACHE_DIR = config.PDF_CACHE_DIR
+CACHE_DIR = None
 
 
 def cache_path(content_hash: str) -> Path:
-    return Path(CACHE_DIR) / f"{content_hash}.pdf"
+    cache_dir = CACHE_DIR if CACHE_DIR is not None else config.get_pdf_cache_dir()
+    return Path(cache_dir) / f"{content_hash}.pdf"
 
 
 def write_pdf(data: bytes, content_hash: str | None = None) -> str:

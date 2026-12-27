@@ -1,0 +1,13 @@
+[project]
+name = "poli-ingestion"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "dlt[duckdb]==1.25.0",
+    "duckdb==1.5.2",
+    "pandas>=3.0.2",
+    "pymupdf4llm>=2.2",
+    "pytest>=9.1.1",
+    "requests>=2.33.1",
+    "tqdm>=4.67.3",
+]

@@ -10,12 +10,13 @@ from document_extraction import config
 from document_extraction.queue import build_fetch_queue
 from document_extraction.storage import ensure_schema
 
-DB_PATH = config.DB_PATH
+DB_PATH = None
 
 
 def _connect_db():
     from utils.db_connection import DBConnection
-    db = DBConnection(DB_PATH)
+    db_path = DB_PATH if DB_PATH is not None else str(config.get_db_path())
+    db = DBConnection(db_path)
     db.connect()  # raises if unavailable
     return db
 

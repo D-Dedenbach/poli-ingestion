@@ -4,6 +4,11 @@ All values are configurable here; see spec FR-001/002/005/026 and plan.md.
 """
 
 import datetime
+import os
+from pathlib import Path
+
+DB_PATH = None
+PDF_CACHE_DIR = None
 
 # Fetch rate limit (FR-002): requests per second to ft.dk, fetching only.
 RATE_LIMIT_PER_SECOND = 5
@@ -46,8 +51,24 @@ EXTRACTOR_VERSION = "2.2"
 DOWNLOAD_WINDOWS_ENABLED = True
 
 # Paths
-DB_PATH = "data/data.duckdb"
-PDF_CACHE_DIR = "data/pdf_cache"
+def get_db_path() -> Path:
+    value = os.environ.get("POLI_DB_PATH")
+    if not value:
+        raise RuntimeError("POLI_DB_PATH is required")
+    path = Path(value).expanduser().resolve()
+    if not path.parent.is_dir():
+        raise RuntimeError(f"POLI_DB_PATH parent directory missing: {path.parent}")
+    return path
+
+
+def get_pdf_cache_dir() -> Path:
+    value = os.environ.get("POLI_PDF_CACHE_DIR")
+    if not value:
+        raise RuntimeError("POLI_PDF_CACHE_DIR is required")
+    path = Path(value).expanduser().resolve()
+    if not path.parent.is_dir():
+        raise RuntimeError(f"POLI_PDF_CACHE_DIR parent directory missing: {path.parent}")
+    return path
 
 # Verbose mode: when true, both workers log every step (fetch, cache write,
 # window open/close, extraction start/done, store) at INFO level.
